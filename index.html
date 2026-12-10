@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joven, a ti te digo levántate !! | 18 - 19 DIC. | MMM Santander</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Lobster / Pacifico para el estilo script del cartel y Montserrat para textos limpios -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'script': ['Lobster', 'Pacifico', 'cursive'],
+                        'sans': ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        'sky-vibrant': '#0066ff',
+                        'sky-deep': '#061a3a',
+                        'sky-royal': '#0044b3',
+                        'gold-bright': '#ffd600',
+                        'gold-warm': '#ffab00',
+                        'tie-pink': '#f4b6c2',
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 8s ease-in-out infinite',
+                        'float-reverse': 'floatReverse 10s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'wave-bar': 'waveBar 1.2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
+                            '50%': { transform: 'translateY(-18px) rotate(2deg) scale(1.03)' },
+                        },
+                        floatReverse: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
+                            '50%': { transform: 'translateY(16px) rotate(-2deg) scale(1.02)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { filter: 'drop-shadow(0 0 12px rgba(255, 214, 0, 0.45))' },
+                            '50%': { filter: 'drop-shadow(0 0 24px rgba(255, 214, 0, 0.85))' },
+                        },
+                        waveBar: {
+                            '0%, 100%': { height: '6px' },
+                            '50%': { height: '20px' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para recrear el arte y atmósfera del cartel */
+        body {
+            background-color: #061a3a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .hero-sky-bg {
+            background: radial-gradient(circle at 65% 25%, #2b95ff 0%, #005ce6 45%, #003380 85%, #061a3a 100%);
+        }
+
+        /* Sombra 3D característica del texto del cartel */
+        .poster-title-white {
+            text-shadow: 0 4px 12px rgba(0, 25, 70, 0.65), 0 2px 0px rgba(0, 40, 110, 0.8);
+        }
+
+        .poster-title-gold {
+            background: linear-gradient(180deg, #fff176 0%, #ffd600 45%, #ff9800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 5px 8px rgba(0, 18, 50, 0.75));
+        }
+
+        /* Efecto de telas azules vaporosas */
+        .silk-ribbon {
+            background: linear-gradient(135deg, rgba(135, 206, 255, 0.45) 0%, rgba(0, 119, 255, 0.25) 50%, rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(2px);
+            border-radius: 45% 55% 65% 35% / 40% 45% 55% 60%;
+            box-shadow: inset 0 0 35px rgba(255, 255, 255, 0.35), 0 15px 35px rgba(0, 40, 120, 0.4);
+        }
+
+        /* Glassmorphism elegante */
+        .glass-card {
+            background: rgba(10, 32, 74, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: #ffd600;
+            box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.25);
+            outline: none;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #061a3a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0066ff;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffd600;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-bright selection:text-sky-deep">
+
+    <!-- =====================================================================
+         REPRODUCTOR FLOTANTE DE MÚSICA INSTRUMENTAL NOSTÁLGICA (WEB AUDIO API)
+         ===================================================================== -->
+    <div id="music-widget" class="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-sky-deep/90 backdrop-blur-md border border-sky-400/30 px-4 py-2.5 rounded-full shadow-2xl shadow-black/50 transition-all duration-300 hover:border-gold-bright/60">
+        <!-- Botón Play / Pause -->
+        <button id="music-toggle-btn" onclick="toggleNostalgicMusic()" aria-label="Reproducir o pausar música instrumental" class="w-11 h-11 rounded-full bg-gradient-to-tr from-gold-warm to-gold-bright text-sky-deep flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform">
+            <i id="music-icon" class="fas fa-play text-base ml-0.5"></i>
+        </button>
+
+        <!-- Info y visualizador -->
+        <div class="flex flex-col pr-1">
+            <span class="text-[11px] uppercase tracking-wider text-sky-300 font-bold leading-tight">Fondo Instrumental</span>
+            <div class="flex items-center gap-2">
+                <span id="music-status-text" class="text-xs font-semibold text-white">Melodía Nostálgica</span>
+                <!-- Barras ecualizadoras animadas -->
+                <div id="equalizer" class="flex items-end gap-0.5 h-4 opacity-40 transition-opacity">
+                    <span class="w-1 bg-gold-bright rounded-full h-1.5" style="animation-delay: 0.1s"></span>
+                    <span class="w-1 bg-gold-bright rounded-full h-3" style="animation-delay: 0.3s"></span>
+                    <span class="w-1 bg-gold-bright rounded-full h-2" style="animation-delay: 0.5s"></span>
+                    <span class="w-1 bg-gold-bright rounded-full h-3.5" style="animation-delay: 0.2s"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control de volumen (visible en pantallas medianas y grandes) -->
+        <div class="hidden sm:flex items-center gap-1.5 pl-2 border-l border-white/15">
+            <i class="fas fa-volume-low text-xs text-sky-300"></i>
+            <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.55" oninput="updateVolume(this.value)" aria-label="Volumen de música" class="w-16 accent-gold-bright cursor-pointer h-1.5 bg-white/20 rounded-lg">
+        </div>
+    </div>
+
+    <!-- Banner sutil de bienvenida sonora (se oculta al hacer clic o activar música) -->
+    <div id="audio-prompt" class="fixed top-20 left-1/2 -translate-x-1/2 z-40 bg-sky-deep/90 backdrop-blur-md border border-gold-bright/40 text-white px-4 py-2 rounded-full shadow-xl flex items-center gap-3 text-xs sm:text-sm transition-all duration-500">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold-bright animate-ping"></span>
+        <span>Activa el fondo musical instrumental nostálgico</span>
+        <button onclick="startMusicFromBanner()" class="bg-gold-bright text-sky-deep font-bold px-3 py-1 rounded-full text-xs hover:bg-yellow-300 transition">
+            Escuchar
+        </button>
+        <button onclick="dismissBanner()" class="text-white/60 hover:text-white ml-1" aria-label="Cerrar aviso">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         BARRA DE NAVEGACIÓN SUPERIOR (ESTILO IDENTIDAD DEL CARTEL)
+            <!-- Izquierda: Redes Sociales y Ubicación (como en esquina superior izquierda del cartel) -->
+            <div class="flex items-center gap-3">
+                <a href="#registro" title="Facebook MMM Santander" class="w-9 h-9 rounded-full bg-white text-sky-royal flex items-center justify-center shadow-md hover:bg-gold-bright hover:text-sky-deep transition transform hover:scale-105">
+                    <i class="fab fa-facebook-f text-base"></i>
+                </a>
+                <a href="#registro" title="YouTube MMM Santander" class="w-9 h-9 rounded-full bg-white text-sky-royal flex items-center justify-center shadow-md hover:bg-gold-bright hover:text-sky-deep transition transform hover:scale-105">
+                    <i class="fab fa-youtube text-base"></i>
+                </a>
+                <a href="https://maps.app.goo.gl/qdC27q3PJhpsT6WJA" target="_blank" rel="noopener noreferrer" title="Ubicación en Google Maps" class="w-9 h-9 rounded-full bg-gold-bright text-sky-deep flex items-center justify-center shadow-md hover:bg-yellow-300 transition transform hover:scale-105">
+                    <i class="fas fa-map-marker-alt text-base"></i>
+                </a>
+                <span class="hidden md:inline-block text-xs font-extrabold tracking-widest uppercase text-sky-200 ml-2">
+                    Sociedad de Jóvenes
+                </span>
+            </div>
+
+            <!-- Centro: Enlaces rápidos -->
+            <nav class="hidden sm:flex items-center gap-6 text-sm font-semibold text-white/90">
+                <a href="#inicio" class="hover:text-gold-bright transition">Inicio</a>
+                <a href="#detalles" class="hover:text-gold-bright transition">Programa y Lugar</a>
+                <a href="#comunidad" class="hover:text-gold-bright transition">Muro Juvenil</a>
+                <a href="#registro" class="bg-gold-bright text-sky-deep font-extrabold px-4 py-1.5 rounded-full shadow-md hover:bg-yellow-300 transition">
+                    Confirmar Asistencia
+                </a>
+            </nav>
+
+            <!-- Derecha: Emblema "Familia" (como esquina superior derecha del cartel) -->
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-200 to-amber-500 flex items-center justify-center text-sky-deep shadow">
+                    <i class="fas fa-users text-xs"></i>
+                </div>
+                <span class="font-serif font-bold text-amber-200 tracking-wide text-base sm:text-lg">Familia</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SECCIÓN HERO PRINCIPAL (INSPIRADA EN EL CARTEL OFICIAL)
+         ===================================================================== -->
+    <section id="inicio" class="relative hero-sky-bg pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <!-- Telas azules fluidas decorativas (SVG + CSS) -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 silk-ribbon animate-float-slow opacity-80"></div>
+        <div class="pointer-events-none absolute top-12 -right-20 w-[440px] h-[340px] silk-ribbon animate-float-reverse opacity-75"></div>
+        <div class="pointer-events-none absolute -bottom-24 left-1/4 w-[520px] h-72 silk-ribbon animate-float-slow opacity-65"></div>
+
+        <!-- Ondas SVG sutiles en el fondo -->
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-100 180C220 50 480 340 820 200C1160 60 1320 260 1560 150" stroke="url(#ribbonGrad1)" stroke-width="55" stroke-linecap="round"/>
+            <path d="M-120 650C250 510 540 760 910 610C1280 460 1400 660 1600 580" stroke="url(#ribbonGrad2)" stroke-width="65" stroke-linecap="round"/>
+            <defs>
+                <linearGradient id="ribbonGrad1" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#80D8FF" stop-opacity="0.1"/>
+                    <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.7"/>
+                    <stop offset="1" stop-color="#40C4FF" stop-opacity="0.1"/>
+                </linearGradient>
+                <linearGradient id="ribbonGrad2" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#40C4FF" stop-opacity="0.1"/>
+                    <stop offset="0.5" stop-color="#E1F5FE" stop-opacity="0.6"/>
+                    <stop offset="1" stop-color="#00B0FF" stop-opacity="0.1"/>
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Tipografía y Llamado del Evento -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Etiqueta superior -->
+                    <div class="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full shadow-lg">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gold-bright"></span>
+                        <span class="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-white">
+                            Campaña Juvenil • Santander
+                        </span>
+                    </div>
+
+                    <!-- Título Principal recreando el diseño exacto del cartel -->
+                    <div class="relative pt-4">
+                        <!-- Destellos amarillos sobre la palabra "Joven" (como en el cartel) -->
+                        <div class="inline-flex items-end gap-2 mb-1 justify-center lg:justify-start lg:ml-24 animate-pulse-glow">
+                            <span class="w-2.5 h-6 bg-gold-bright rounded-full -rotate-25 transform origin-bottom"></span>
+                            <span class="w-3 h-8 bg-gold-bright rounded-full"></span>
+                            <span class="w-2.5 h-6 bg-gold-bright rounded-full rotate-25 transform origin-bottom"></span>
+                        </div>
+
+                        <h1 class="leading-none select-none">
+                            <span class="block font-script text-6xl sm:text-7xl md:text-8xl text-white poster-title-white tracking-wide">
+                                Joven,
+                            </span>
+                            <span class="block font-sans font-extrabold text-xl sm:text-2xl md:text-3xl text-white poster-title-white tracking-tight my-1 sm:my-2">
+                                a ti te digo
+                            </span>
+                            <span class="block font-script text-6xl sm:text-7xl md:text-8xl lg:text-[5.5rem] poster-title-gold py-1">
+                                levántate !!
+                            </span>
+                        </h1>
+                    </div>
+
+                    <!-- Fecha destacada: 18 - 19 DIC. -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <div class="bg-sky-deep/75 backdrop-blur-md border-2 border-gold-bright/60 rounded-2xl px-7 py-3.5 shadow-2xl text-center">
+                            <div class="text-3xl sm:text-4xl font-black text-white tracking-wider leading-none">
+                                18 - 19
+                            </div>
+                            <div class="text-2xl sm:text-3xl font-black text-gold-bright tracking-widest leading-tight mt-0.5">
+                                DIC.
+                            </div>
+                        </div>
+
+                        <p class="text-sky-100 text-sm sm:text-base max-w-md font-medium leading-relaxed">
+                            Un tiempo especial de avivamiento, palabra de Dios y comunión para toda la juventud. ¡No te quedes fuera de lo que Dios hará!
+                        </p>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
+                        <a href="#registro" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-bright to-gold-warm text-sky-deep font-black text-base sm:text-lg uppercase tracking-wide shadow-xl shadow-amber-500/30 hover:scale-[1.03] active:scale-95 transition-all flex items-center justify-center gap-2.5">
+                            <i class="fas fa-check-circle text-xl"></i>
+                            <span>¡Confirmo que iré!</span>
+                        </a>
+
+                        <a href="https://maps.app.goo.gl/qdC27q3PJhpsT6WJA" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 backdrop-blur-md text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
+                            <i class="fas fa-map-marked-alt text-gold-bright"></i>
+                            <span>Cómo llegar</span>
+                        </a>
+                    </div>
+            <!-- Tarjeta de Ubicación con Google Maps Oficial -->
+            <div class="mt-8 glass-card rounded-3xl p-6 sm:p-8 space-y-6 border border-white/20">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center md:text-left flex-col md:flex-row">
+                        <div class="w-14 h-14 rounded-2xl bg-gold-bright/20 border border-gold-bright/40 text-gold-bright flex items-center justify-center text-2xl shrink-0">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-gold-bright">Lugar del Evento</span>
+                            <h4 class="font-black text-white text-lg sm:text-xl">Movimiento Misionero Mundial — Santander</h4>
+                            <p class="text-sky-200 text-xs sm:text-sm">Santander, Cantabria • Entrada libre para todos los jóvenes y familias</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                        <a href="https://maps.app.goo.gl/qdC27q3PJhpsT6WJA" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-bright to-gold-warm text-sky-deep font-extrabold text-sm shadow-lg hover:brightness-105 transition flex items-center gap-2">
+                            <i class="fas fa-location-arrow"></i>
+                            <span>Cómo llegar (Google Maps)</span>
+                        </a>
+                        <a href="#registro" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
+                            Confirmar lugar <i class="fas fa-arrow-down ml-1 text-gold-bright"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa Interactivo Incrustado de Santander -->
+                <div class="rounded-2xl overflow-hidden border border-white/20 shadow-inner h-64 sm:h-72 relative bg-sky-deep">
+                    <iframe 
+                        title="Mapa ubicación MMM Santander"
+                        src="https://www.google.com/maps?q=Santander,+Cantabria,+Espa%C3%B1a&output=embed" 
+                        class="w-full h-full border-0 opacity-90 hover:opacity-100 transition"
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <a href="https://maps.app.goo.gl/qdC27q3PJhpsT6WJA" target="_blank" rel="noopener noreferrer" class="absolute bottom-3 right-3 bg-sky-deep/90 backdrop-blur-md border border-gold-bright/50 text-white hover:text-gold-bright px-3.5 py-2 rounded-xl text-xs font-bold shadow-lg flex items-center gap-2 transition">
+                        <i class="fas fa-external-link-alt text-gold-bright"></i>
+                        <span>Abrir punto exacto en Maps</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FORMULARIO DE CONFIRMACIÓN E INTERACCIÓN DIRECTA CON EL ORGANIZADOR
+         ===================================================================== -->
+    <section id="registro" class="relative py-20 overflow-hidden">
+        <!-- Fondos luminosos -->
+        <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-500/20 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Columna Izquierda (7 cols): Formulario con respuesta directa por Gmail -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-7 sm:p-10 shadow-2xl border border-white/20">
+                    <!-- Encabezado del Formulario -->
+                    <div class="text-center sm:text-left space-y-2 mb-8">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-bright/20 text-gold-bright font-bold text-xs uppercase tracking-widest">
+                            <i class="fas fa-envelope-open-text"></i> Registro e Interacción Directa
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-white">
+                            ¡Confirmo que iré!
+                        </h2>
+                        <p class="text-sky-200 text-sm sm:text-base">
+                            Déjanos tus datos y tu mensaje o pregunta. Nos llegará directo a nuestro Gmail para responderte personalmente y preparar tu bienvenida.
+                        </p>
+                    </div>
+
+                    <!-- 
+                        ====================================================================
+                        CONFIGURACIÓN DE TU CORREO GMAIL:
+                        Reemplaza "TU_CORREO@gmail.com" en action="..." y en ORGANIZER_GMAIL
+                        al final del archivo. Gracias a name="email" (_replyto), cuando te
+                        llegue el correo a tu Gmail solo pulsas "Responder" y le escribes
+                        directamente al joven.
+                        ====================================================================
+                    -->
+                    <form id="attendance-form" action="https://formsubmit.co/TU_CORREO@gmail.com" method="POST" class="space-y-5">
+                        <input type="hidden" name="_subject" value="Nueva Confirmación y Mensaje - Joven, a ti te digo levántate !!">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="Evento" value="Joven, a ti te digo levántate !! (18 - 19 DIC. - MMM Santander)">
+
+                        <!-- Campo 1: Nombre Completo -->
+                        <div>
+                            <label for="nombre" class="block text-sm font-bold text-white mb-2">
+                                Nombre y Apellidos <span class="text-gold-bright">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sky-300">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="nombre" 
+                                    name="Nombre_Completo" 
+                                    required 
+                                    placeholder="Ej. Carlos Mendoza"
+                                    class="w-full pl-11 pr-4 py-3.5 rounded-xl glass-input text-white placeholder-sky-300/50 text-sm sm:text-base"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Grid para Edad e Iglesia -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Campo 2: Edad -->
+                            <div class="sm:col-span-1">
+                                <label for="edad" class="block text-sm font-bold text-white mb-2">
+                                    Edad <span class="text-gold-bright">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sky-300">
+                                        <i class="fas fa-birthday-cake"></i>
+                                    </span>
+                                    <input 
+                                        type="number" 
+                                        id="edad" 
+                                        name="Edad" 
+                                        min="10" 
+                                        max="99" 
+                                        required 
+                                        placeholder="Ej. 21"
+                                        class="w-full pl-11 pr-4 py-3.5 rounded-xl glass-input text-white placeholder-sky-300/50 text-sm sm:text-base"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Campo 3: Iglesia de procedencia -->
+                            <div class="sm:col-span-2">
+                                <label for="iglesia" class="block text-sm font-bold text-white mb-2">
+                                    Iglesia / Congregación <span class="text-gold-bright">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sky-300">
+                                        <i class="fas fa-church"></i>
+                                    </span>
+                                    <input 
+                                        type="text" 
+                                        id="iglesia" 
+                                        name="Iglesia" 
+                                        required 
+                                        placeholder="Ej. MMM Santander / Otra iglesia / Invitado"
+                                        class="w-full pl-11 pr-4 py-3.5 rounded-xl glass-input text-white placeholder-sky-300/50 text-sm sm:text-base"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Campo 4: Correo electrónico del asistente (para responderle directo desde Gmail) -->
+                        <div>
+                            <label for="email_asistente" class="block text-sm font-bold text-white mb-2">
+                                Tu Correo Electrónico <span class="text-gold-bright">*</span>
+                                <span class="text-sky-300 font-normal text-xs ml-1">(Para responderte a tu mensaje)</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sky-300">
+                                    <i class="fas fa-at"></i>
+                                </span>
+                                <input 
+                                    type="email" 
+                                    id="email_asistente" 
+                                    name="email" 
+                                    required 
+                                    placeholder="tucorreo@gmail.com"
+                                    class="w-full pl-11 pr-4 py-3.5 rounded-xl glass-input text-white placeholder-sky-300/50 text-sm sm:text-base"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Campo 5: Confirmación de Asistencia -->
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-2.5">
+                                ¿Qué días nos acompañarás? <span class="text-gold-bright">*</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="Confirmacion_Asistencia" value="¡Sí, iré ambos días! (18 y 19 Dic.)" checked class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-white/20 bg-white/5 peer-checked:border-gold-bright peer-checked:bg-gold-bright/15 transition text-center">
+                                        <i class="fas fa-calendar-check text-gold-bright text-base mb-1 block"></i>
+                                        <span class="text-xs font-bold text-white block">Ambos días</span>
+                                        <span class="text-[11px] text-sky-200">18 y 19 Dic.</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="Confirmacion_Asistencia" value="Viernes 18 de Dic." class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-white/20 bg-white/5 peer-checked:border-gold-bright peer-checked:bg-gold-bright/15 transition text-center">
+                                        <i class="fas fa-check text-sky-300 text-base mb-1 block"></i>
+                                        <span class="text-xs font-bold text-white block">Viernes 18</span>
+                                        <span class="text-[11px] text-sky-200">Primer día</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="Confirmacion_Asistencia" value="Sábado 19 de Dic." class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-white/20 bg-white/5 peer-checked:border-gold-bright peer-checked:bg-gold-bright/15 transition text-center">
+                                        <i class="fas fa-check text-sky-300 text-base mb-1 block"></i>
+                                        <span class="text-xs font-bold text-white block">Sábado 19</span>
+                                        <span class="text-[11px] text-sky-200">Segundo día</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Campo 6: Mensaje, petición de oración o pregunta para el organizador -->
+                        <div>
+                            <label for="mensaje" class="block text-sm font-bold text-white mb-2">
+                                Mensaje, petición de oración o pregunta para el organizador <span class="text-sky-300 font-normal text-xs">(Opcional)</span>
+                            </label>
+                            <textarea 
+                                id="mensaje" 
+                                name="Mensaje_o_Peticion" 
+                                rows="3" 
+                                placeholder="Escríbenos si tienes alguna duda sobre cómo llegar, horarios, o déjanos un saludo y petición de oración..."
+                                class="w-full px-4 py-3 rounded-xl glass-input text-white placeholder-sky-300/50 text-sm sm:text-base"
+                            ></textarea>
+                        </div>
+
+                        <!-- Botones de Envío e Interacción -->
+                        <div class="pt-1 space-y-3">
+                            <button type="submit" id="submit-btn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-bright via-yellow-400 to-gold-warm text-sky-deep font-black text-base sm:text-lg uppercase tracking-wider shadow-xl shadow-amber-500/25 hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-3">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Enviar Confirmación al Gmail</span>
+                            </button>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" onclick="sendViaMailto()" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                                    <i class="fab fa-google text-gold-bright"></i>
+                                    <span>Escribirme directo a mi Gmail</span>
+                                </button>
+
+                                <a href="https://maps.app.goo.gl/qdC27q3PJhpsT6WJA" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-100 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                                    <i class="fas fa-map-marker-alt text-gold-bright"></i>
+                                    <span>Ver ruta en Google Maps</span>
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Mensaje de Confirmación Visual (Feedback sin usar alert) -->
+                    <div id="form-feedback" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-center space-y-2">
+                        <div class="w-12 h-12 rounded-full bg-emerald-400 text-sky-deep mx-auto flex items-center justify-center text-xl font-bold">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white">¡Gloria a Dios! Tu confirmación fue registrada</h4>
+                        <p id="feedback-detail" class="text-xs sm:text-sm text-emerald-100"></p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha (5 cols): Muro Interactivo en Vivo y Compartir -->
+                <div id="comunidad" class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Tarjeta: Muro en vivo de Jóvenes que ya confirmaron -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 border border-white/20 shadow-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase tracking-widest text-gold-bright">Comunidad Activa</span>
+                                <h3 class="text-xl font-black text-white">Jóvenes Confirmados</h3>
+                            </div>
+                            <span id="confirmed-counter" class="px-3 py-1 rounded-full bg-gold-bright text-sky-deep font-black text-xs shadow">
+                                4 asistentes
+                            </span>
+                        </div>
+                        <p class="text-xs text-sky-200 mb-4">
+                            Al enviar tu formulario, tu confirmación y saludo aparecerán aquí para animar a otros jóvenes a venir.
+                        </p>
+
+                        <!-- Lista dinámica de confirmaciones -->
+                        <div id="wall-list" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                            <!-- Se llena dinámicamente con JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta: Invita a un amigo (Compartir por WhatsApp / Copiar enlace) -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/20 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-lg shrink-0">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">¡Trae a un amigo contigo!</h4>
+                                <p class="text-xs text-sky-200">Comparte la invitación y la ubicación del evento.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="shareWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow">
+                                <i class="fab fa-whatsapp text-base"></i>
+                                <span>WhatsApp</span>
+                            </button>
+                            <button type="button" onclick="copyInviteLink()" id="copy-btn" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                                <i class="fas fa-link text-gold-bright"></i>
+                                <span id="copy-btn-text">Copiar invitación</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Nota discreta para el administrador -->
+                    <div class="bg-sky-deep/70 border border-white/10 rounded-2xl p-4 text-center">
+                        <p class="text-[11px] text-sky-300/80 leading-relaxed">
+                            <i class="fas fa-info-circle text-gold-bright mr-1"></i>
+                            <strong>Configuración del organizador:</strong> Reemplaza <code class="text-gold-bright">TU_CORREO@gmail.com</code> en el código HTML por tu Gmail real para recibir los correos y responder directo a cada joven.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CUENTA REGRESIVA Y VERSÍCULO LEMA (LUCAS 7:14)
+         ===================================================================== -->
+    <section class="relative py-14 bg-sky-deep border-y border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 shadow-2xl text-center space-y-8">
+                <!-- Versículo Lema -->
+                <div class="max-w-3xl mx-auto space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-bright/15 text-gold-bright font-bold text-xs uppercase tracking-widest">
+                        Palabra Profética • Lucas 7:14
+                    </span>
+                    <blockquote class="text-xl sm:text-2xl md:text-3xl font-bold text-white italic leading-relaxed">
+                        “Y acercándose, tocó el féretro; y los que lo llevaban se detuvieron. Y dijo: <span class="text-gold-bright not-italic underline decoration-gold-bright/40 underline-offset-4">Joven, a ti te digo, levántate.</span>”
+                    </blockquote>
+                </div>
+
+                <!-- Contador Regresivo al 18 de Diciembre -->
+                <div class="pt-4">
+                    <p class="text-xs uppercase tracking-[0.25em] text-sky-300 font-bold mb-4">
+                        Falta muy poco para este encuentro glorioso
+                    </p>
+                    <div id="countdown" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+                        <div class="bg-sky-royal/40 border border-white/15 rounded-2xl p-4">
+                            <span id="days" class="block text-3xl sm:text-4xl font-black text-gold-bright">00</span>
+                            <span class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Días</span>
+                        </div>
+                        <div class="bg-sky-royal/40 border border-white/15 rounded-2xl p-4">
+                            <span id="hours" class="block text-3xl sm:text-4xl font-black text-white">00</span>
+                            <span class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Horas</span>
+                        </div>
+                        <div class="bg-sky-royal/40 border border-white/15 rounded-2xl p-4">
+                            <span id="minutes" class="block text-3xl sm:text-4xl font-black text-white">00</span>
+                            <span class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Minutos</span>
+                        </div>
+                        <div class="bg-sky-royal/40 border border-white/15 rounded-2xl p-4">
+                            <span id="seconds" class="block text-3xl sm:text-4xl font-black text-tie-pink">00</span>
+                            <span class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Segundos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         DETALLES DEL EVENTO Y PROGRAMA (18 Y 19 DE DICIEMBRE)
+         ===================================================================== -->
+    <section id="detalles" class="py-20 bg-gradient-to-b from-sky-deep via-[#08224d] to-sky-deep">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-gold-bright font-extrabold text-xs uppercase tracking-[0.25em]">Detalles del Encuentro</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">Dos días que marcarán tu vida</h2>
+                <p class="text-sky-200 text-sm sm:text-base">
+                    Prepárate para recibir renovación espiritual, alabanza vibrante y el mensaje de Dios para esta generación.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Día 1: Viernes 18 de Diciembre -->
+                <div class="glass-card rounded-3xl p-7 sm:p-8 border-t-4 border-t-sky-400 hover:-translate-y-1 transition duration-300">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-sky-300">Primer Día</span>
+                            <h3 class="text-2xl font-black text-white mt-0.5">18 de Diciembre</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 text-xl">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-bold text-xs mt-0.5">19:00</span>
+                            <div>
+                                <strong class="text-white block">Recepción y Bienvenida Juvenil</strong>
+                                <span class="text-sky-200/80 text-xs sm:text-sm">Tiempo de confraternidad y oración inicial.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-bold text-xs mt-0.5">19:30</span>
+                            <div>
+                                <strong class="text-white block">Culto de Apertura y Alabanza</strong>
+                                <span class="text-sky-200/80 text-xs sm:text-sm">Adoración congregacional y especiales de la Sociedad de Jóvenes.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-gold-bright/20 text-gold-bright font-bold text-xs mt-0.5">20:30</span>
+                            <div>
+                                <strong class="text-white block">Mensaje Central: “Despierta, tú que duermes”</strong>
+                                <span class="text-sky-200/80 text-xs sm:text-sm">Exposición de la Palabra y ministración en el altar.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Día 2: Sábado 19 de Diciembre -->
+                <div class="glass-card rounded-3xl p-7 sm:p-8 border-t-4 border-t-gold-bright hover:-translate-y-1 transition duration-300">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-gold-bright">Segundo Día</span>
+                            <h3 class="text-2xl font-black text-white mt-0.5">19 de Diciembre</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-gold-bright/20 border border-gold-bright/40 flex items-center justify-center text-gold-bright text-xl">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-gold-bright/20 text-gold-bright font-bold text-xs mt-0.5">17:30</span>
+                            <div>
+                                <strong class="text-white block">Tarde de Comunión y Dinámicas</strong>
+                                <span class="text-sky-200/80 text-xs sm:text-sm">Integración con jóvenes invitados de diversas iglesias.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-gold-bright/20 text-gold-bright font-bold text-xs mt-0.5">19:00</span>
+                            <div>
+                                <strong class="text-white block">Gran Culto de Clausura</strong>
+                                <span class="text-sky-200/80 text-xs sm:text-sm">Participaciones musicales, testimonios y alabanza unida.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-gold-bright/20 text-gold-bright font-bold text-xs mt-0.5">20:15</span>
+                            <div>
+                                <strong class="text-white block">Palabra Profética: “Joven, a ti te digo levántate !!”</strong>
+                                <span class="text-sky-200/80 text-xs sm:text-sm">Clamor especial por la juventud de Santander y España.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Ubicación -->
+            <div class="mt-8 glass-card rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+                    <div class="w-12 h-12 rounded-full bg-sky-500/20 text-gold-bright flex items-center justify-center text-xl shrink-0">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-base sm:text-lg">Movimiento Misionero Mundial — Santander</h4>
+                        <p class="text-sky-200 text-xs sm:text-sm">Santander, Cantabria • Entrada libre para todos los jóvenes y familias</p>
+                    </div>
+                </div>
+                <a href="#registro" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition shrink-0">
+                    Reservar mi lugar <i class="fas fa-arrow-down ml-1.5 text-gold-bright"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FORMULARIO DE CONFIRMACIÓN DE ASISTENCIA (ENVÍO DIRECTO A GMAIL)
+         ===================================================================== -->
+    <section id="registro" class="relative py-20 overflow-hidden">
+        <!-- Fondos luminosos -->
+        <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-500/20 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-7 sm:p-10 md:p-12 shadow-2xl border border-white/20">
+                
+                <!-- Encabezado del Formulario -->
+                <div class="text-center space-y-2 mb-8">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-bright/20 text-gold-bright font-bold text-xs uppercase tracking-widest">
+                        <i class="fas fa-envelope-open-text"></i> Registro Oficial
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">
+                        ¡Confirma tu asistencia!
+                    </h2>
+                    <p class="text-sky-200 text-sm sm:text-base max-w-lg mx-auto">
+                        Déjanos tus datos para preparar tu bienvenida este <strong>18 y 19 de diciembre</strong>. Tu confirmación llegará directamente a nuestro correo.
+                    </p>
+                </div>
+
+                <!-- 
+                    ====================================================================
+                    CONFIGURACIÓN DE TU CORREO GMAIL:
+                    Reemplaza "TU_CORREO@gmail.com" en la línea de abajo (action="...") 
+                    y también en la variable ORGANIZER_GMAIL del JavaScript al final 
+                    del archivo para recibir todas las respuestas directo en tu Gmail.
+                    ====================================================================
+                -->
+                <form id="attendance-form" action="https://formsubmit.co/TU_CORREO@gmail.com" method="POST" class="space-y-6">
+                    <!-- Campos ocultos de configuración para FormSubmit (formato tabla limpia en Gmail) -->
+                    <input type="hidden" name="_subject" value="Nueva Confirmación - Evento Joven a ti te digo levántate !!">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="Evento" value="Joven, a ti te digo levántate !! (18 - 19 DIC. - MMM Santander)">
+
+                    <!-- Campo 1: Nombre Completo -->
+                    <div>
+                        <label for="nombre" class="block text-sm font-bold text-white mb-2">
+                            Nombre y Apellidos <span class="text-gold-bright">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sky-300">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input 
+                                type="text" 
+                                id="nombre" 
+                                name="Nombre_Completo" 
+                                required 
+                                placeholder="Ej. Carlos Mendoza"
+                                class="w-full pl-11 pr-4 py-3.5 rounded-xl glass-input text-white placeholder-sky-300/50 text-sm sm:text-base"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Grid para Edad e Iglesia -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <!-- Campo 2: Edad -->
+                        <div class="sm:col-span-1">
+                            <label for="edad" class="block text-sm font-bold text-white mb-2">
+                                Edad <span class="text-gold-bright">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sky-300">
+                                    <i class="fas fa-birthday-cake"></i>
+                                </span>
+                                <input 
+                                    type="number" 
+                                    id="edad" 
+                                    name="Edad" 
+                                    min="10" 
+                                    max="99" 
+                                    required 
+                                    placeholder="Ej. 21"
+                                    class="w-full pl-11 pr-4 py-3.5 rounded-xl glass-input text-white placeholder-sky-300/50 text-sm sm:text-base"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Campo 3: Iglesia de procedencia -->
+                        <div class="sm:col-span-2">
+                            <label for="iglesia" class="block text-sm font-bold text-white mb-2">
+                                Iglesia de procedencia <span class="text-gold-bright">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sky-300">
+                                    <i class="fas fa-church"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="iglesia" 
+                                    name="Iglesia" 
+                                    required 
+                                    placeholder="Ej. MMM Santander / Otra iglesia / Invitado"
+                                    class="w-full pl-11 pr-4 py-3.5 rounded-xl glass-input text-white placeholder-sky-300/50 text-sm sm:text-base"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campo 4: Confirmación de Asistencia -->
+                    <div>
+                        <label class="block text-sm font-bold text-white mb-2.5">
+                            Confirmación de asistencia <span class="text-gold-bright">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="Confirmacion_Asistencia" value="Sí, asistiré ambos días (18 y 19 de Dic.)" checked class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border border-white/20 bg-white/5 peer-checked:border-gold-bright peer-checked:bg-gold-bright/15 transition text-center">
+                                    <i class="fas fa-calendar-check text-gold-bright text-lg mb-1 block"></i>
+                                    <span class="text-xs sm:text-sm font-bold text-white block">¡Sí, iré ambos días!</span>
+                                    <span class="text-[11px] text-sky-200">18 y 19 Dic.</span>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="Confirmacion_Asistencia" value="Sí, asistiré el Viernes 18 de Dic." class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border border-white/20 bg-white/5 peer-checked:border-gold-bright peer-checked:bg-gold-bright/15 transition text-center">
+                                    <i class="fas fa-check text-sky-300 text-lg mb-1 block"></i>
+                                    <span class="text-xs sm:text-sm font-bold text-white block">Viernes 18 Dic.</span>
+                                    <span class="text-[11px] text-sky-200">Primer día</span>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="Confirmacion_Asistencia" value="Sí, asistiré el Sábado 19 de Dic." class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border border-white/20 bg-white/5 peer-checked:border-gold-bright peer-checked:bg-gold-bright/15 transition text-center">
+                                    <i class="fas fa-check text-sky-300 text-lg mb-1 block"></i>
+                                    <span class="text-xs sm:text-sm font-bold text-white block">Sábado 19 Dic.</span>
+                                    <span class="text-[11px] text-sky-200">Segundo día</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Campo Opcional: Teléfono o Petición -->
+                    <div>
+                        <label for="mensaje" class="block text-sm font-bold text-white mb-2">
+                            Teléfono o petición de oración <span class="text-sky-300 font-normal text-xs">(Opcional)</span>
+                        </label>
+                        <textarea 
+                            id="mensaje" 
+                            name="Telefono_o_Peticion" 
+                            rows="2" 
+                            placeholder="Déjanos tu WhatsApp o algún motivo por el cual podamos orar por ti..."
+                            class="w-full px-4 py-3 rounded-xl glass-input text-white placeholder-sky-300/50 text-sm sm:text-base"
+                        ></textarea>
+                    </div>
+
+                    <!-- Botones de Envío -->
+                    <div class="pt-2 space-y-3">
+                        <button type="submit" id="submit-btn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-bright via-yellow-400 to-gold-warm text-sky-deep font-black text-base sm:text-lg uppercase tracking-wider shadow-xl shadow-amber-500/25 hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-3">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Enviar Confirmación al Correo</span>
+                        </button>
+
+                        <!-- Botón de respaldo directo con app de correo (mailto) -->
+                        <button type="button" onclick="sendViaMailto()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-sky-100 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                            <i class="fab fa-google text-gold-bright"></i>
+                            <span>Abrir directamente en mi app de Gmail / Correo</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Mensaje de Confirmación Visual (Feedback sin usar alert) -->
+                <div id="form-feedback" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-center space-y-2">
+                    <div class="w-12 h-12 rounded-full bg-emerald-400 text-sky-deep mx-auto flex items-center justify-center text-xl font-bold">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">¡Gloria a Dios! Tu confirmación está lista</h4>
+                    <p id="feedback-detail" class="text-xs sm:text-sm text-emerald-100"></p>
+                </div>
+
+                <!-- Nota discreta de configuración para el administrador -->
+                <div class="mt-6 pt-4 border-t border-white/10 text-center">
+                    <p class="text-[11px] text-sky-300/75">
+                        <i class="fas fa-info-circle text-gold-bright mr-1"></i>
+                        <strong>Nota para el organizador:</strong> Edita <code class="text-gold-bright">TU_CORREO@gmail.com</code> en el código HTML para vincular tu bandeja de Gmail.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER INSTITUCIONAL
+         ===================================================================== -->
+    <footer class="bg-[#041126] border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="flex flex-col items-center justify-center text-white">
+                    <i class="fas fa-globe-americas text-lg text-sky-400 -mb-1"></i>
+                    <i class="fas fa-book-open text-base text-white"></i>
+                </div>
+                <div>
+                    <p class="font-black text-white tracking-wider text-sm">MOVIMIENTO MISIONERO MUNDIAL — SANTANDER</p>
+                    <p class="text-xs text-sky-300">Sociedad de Jóvenes • “Joven, a ti te digo levántate !!”</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs text-sky-300">
+                <span>18 - 19 de Diciembre</span>
+                <span>•</span>
+                <span class="text-amber-200 font-serif font-bold">Familia</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: SINTETIZADOR INSTRUMENTAL NOSTÁLGICO, CUENTA REGRESIVA Y FORMULARIO
+         ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           1. CONFIGURACIÓN DE GMAIL DEL ORGANIZADOR
+           Cambia este correo por tu dirección real de Gmail:
+           ------------------------------------------------------------------- */
+        const ORGANIZER_GMAIL = "TU_CORREO@gmail.com";
+
+        /* -------------------------------------------------------------------
+           2. MOTOR DE MÚSICA INSTRUMENTAL NOSTÁLGICA (WEB AUDIO API)
+           Genera una progresión ambiental emotiva tipo piano suave + pads
+           de adoración sin depender de archivos MP3 externos.
+           ------------------------------------------------------------------- */
+        let audioCtx = null;
+        let isPlaying = false;
+        let masterGain = null;
+        let melodyInterval = null;
+        let stepIndex = 0;
+
+        // Progresión armónica nostálgica y emotiva en Re Mayor / Si menor (D - A/C# - Bm7 - Gmaj7)
+        const chordProgression = [
+            { bass: 146.83, pad: [293.66, 369.99, 440.00], melody: [587.33, 554.37, 440.00, 369.99] }, // Dmaj
+            { bass: 138.59, pad: [277.18, 329.63, 440.00], melody: [554.37, 493.88, 440.00, 329.63] }, // A/C#
+            { bass: 123.47, pad: [246.94, 293.66, 369.99], melody: [493.88, 440.00, 369.99, 293.66] }, // Bm7
+            { bass: 98.00,  pad: [246.94, 293.66, 392.00], melody: [440.00, 392.00, 369.99, 293.66] }  // Gmaj7
+        ];
+
+        function initAudioEngine() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+                masterGain = audioCtx.createGain();
+                const slider = document.getElementById('volume-slider');
+                masterGain.gain.value = slider ? parseFloat(slider.value) * 0.45 : 0.25;
+                masterGain.connect(audioCtx.destination);
+            }
+        }
+
+        // Toca una nota suave estilo piano eléctrico nostálgico con envolvente cálida
+        function playPianoNote(freq, duration = 2.6, volume = 0.22) {
+            if (!audioCtx || !isPlaying) return;
+            const now = audioCtx.currentTime;
+
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const noteGain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc1.type = 'sine';
+            osc2.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq, now);
+            osc2.frequency.setValueAtTime(freq * 1.002, now); // Ligero desafinado cálido (chorus nostálgico)
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1100, now);
+            filter.frequency.exponentialRampToValueAtTime(380, now + duration);
+
+            noteGain.gain.setValueAtTime(0.0001, now);
+            noteGain.gain.linearRampToValueAtTime(volume, now + 0.08);
+            noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc1.connect(filter);
+            osc2.connect(filter);
+            filter.connect(noteGain);
+            noteGain.connect(masterGain);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration + 0.1);
+            osc2.stop(now + duration + 0.1);
+        }
+
+        // Toca un colchón ambiental suave (Pad de cuerdas/sintetizador)
+        function playWarmPad(freqs, duration = 4.2) {
+            if (!audioCtx || !isPlaying) return;
+            const now = audioCtx.currentTime;
+
+            freqs.forEach(freq => {
+                const osc = audioCtx.createOscillator();
+                const padGain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(650, now);
+
+                padGain.gain.setValueAtTime(0.0001, now);
+                padGain.gain.linearRampToValueAtTime(0.075, now + 1.2);
+                padGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(filter);
+                filter.connect(padGain);
+                padGain.connect(masterGain);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.1);
+            });
+        }
+
+        function playSequenceStep() {
+            if (!isPlaying) return;
+            const chordIdx = Math.floor(stepIndex / 4) % chordProgression.length;
+            const noteInChord = stepIndex % 4;
+            const currentChord = chordProgression[chordIdx];
+
+            // Al iniciar cada compás, dispara el bajo y el pad ambiental
+            if (noteInChord === 0) {
+                playPianoNote(currentChord.bass, 4.0, 0.25);
+                playWarmPad(currentChord.pad, 4.3);
+            }
+
+            // Arpegio melódico nostálgico
+            const melodyFreq = currentChord.melody[noteInChord];
+            playPianoNote(melodyFreq, 2.4, 0.18);
+
+            stepIndex++;
+        }
+
+        function toggleNostalgicMusic() {
+            initAudioEngine();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const icon = document.getElementById('music-icon');
+            const statusText = document.getElementById('music-status-text');
+            const equalizer = document.getElementById('equalizer');
+            const bars = equalizer.querySelectorAll('span');
+
+            if (!isPlaying) {
+                isPlaying = true;
+                icon.classList.remove('fa-play', 'ml-0.5');
+                icon.classList.add('fa-pause');
+                statusText.textContent = 'Sonando (Nostálgico)';
+                equalizer.classList.remove('opacity-40');
+                bars.forEach(bar => bar.classList.add('animate-wave-bar'));
+
+                playSequenceStep();
+                melodyInterval = setInterval(playSequenceStep, 1050);
+                dismissBanner();
+            } else {
+                isPlaying = false;
+                clearInterval(melodyInterval);
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play', 'ml-0.5');
+                statusText.textContent = 'Pausado';
+                equalizer.classList.add('opacity-40');
+                bars.forEach(bar => bar.classList.remove('animate-wave-bar'));
+            }
+        }
+
+        function updateVolume(val) {
+            if (masterGain && audioCtx) {
+                masterGain.gain.setTargetAtTime(parseFloat(val) * 0.45, audioCtx.currentTime, 0.05);
+            }
+        }
+
+        function startMusicFromBanner() {
+            if (!isPlaying) toggleNostalgicMusic();
+            dismissBanner();
+        }
+
+        function dismissBanner() {
+            const banner = document.getElementById('audio-prompt');
+            if (banner) {
+                banner.style.opacity = '0';
+                banner.style.pointerEvents = 'none';
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           3. CUENTA REGRESIVA HACIA EL 18 DE DICIEMBRE
+           ------------------------------------------------------------------- */
+        function updateCountdown() {
+            const now = new Date();
+            let targetYear = now.getFullYear();
+            let eventDate = new Date(targetYear, 11, 18, 19, 0, 0); // 18 de Diciembre 19:00
+
+            // Si ya pasó el 19 de diciembre de este año, apuntar al próximo año
+            if (now > new Date(targetYear, 11, 19, 23, 59, 59)) {
+                eventDate = new Date(targetYear + 1, 11, 18, 19, 0, 0);
+            }
+
+            const diff = eventDate - now;
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        /* -------------------------------------------------------------------
+           4. MURO INTERACTIVO DE JÓVENES CONFIRMADOS (LOCALSTORAGE)
+           ------------------------------------------------------------------- */
+        const WALL_STORAGE_KEY = 'mmm_santander_joven_levantate_wall_v1';
+        const defaultConfirmations = [
+            {
+                nombre: 'Daniela Ríos',
+                edad: 20,
+                iglesia: 'MMM Santander',
+                asistencia: 'Ambos días (18 y 19 Dic.)',
+                mensaje: '¡Con mucha expectativa por lo que Dios hará este fin de semana!'
+            },
+            {
+                nombre: 'Mateo Vargas',
+                edad: 23,
+                iglesia: 'MMM Santander',
+                asistencia: 'Ambos días (18 y 19 Dic.)',
+                mensaje: '¡Presente! Invitando a varios amigos de la universidad.'
+            },
+            {
+                nombre: 'Sofía Herrera',
+                edad: 18,
+                iglesia: 'Invitada • Cantabria',
+                asistencia: 'Sábado 19 de Dic.',
+                mensaje: '¡Qué bendición! Nos vemos allá el sábado.'
+            }
+        ];
+
+        function loadWallEntries() {
+            try {
+                const saved = localStorage.getItem(WALL_STORAGE_KEY);
+                return saved ? JSON.parse(saved) : defaultConfirmations;
+            } catch (e) {
+                return defaultConfirmations;
+            }
+        }
+
+        function saveWallEntry(entry) {
+            try {
+                const current = loadWallEntries();
+                current.unshift(entry);
+                localStorage.setItem(WALL_STORAGE_KEY, JSON.stringify(current.slice(0, 25)));
+                renderWall();
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage', e);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderWall() {
+            const listEl = document.getElementById('wall-list');
+            const counterEl = document.getElementById('confirmed-counter');
+            if (!listEl) return;
+
+            const entries = loadWallEntries();
+            if (counterEl) {
+                counterEl.textContent = `${entries.length} ${entries.length === 1 ? 'asistente' : 'asistentes'}`;
+            }
+
+            listEl.innerHTML = entries.map(item => `
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-bright/40 transition space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-gradient-to-tr from-sky-500 to-gold-bright text-sky-deep font-black text-xs flex items-center justify-center shrink-0">
+                                ${escapeHtml(item.nombre.charAt(0).toUpperCase())}
+                            </span>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-white leading-tight">
+                                    ${escapeHtml(item.nombre)} <span class="text-sky-300 font-normal">(${escapeHtml(item.edad)} años)</span>
+                                </p>
+                                <p class="text-[11px] text-gold-bright font-semibold">${escapeHtml(item.iglesia)}</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-semibold shrink-0">
+                            ${escapeHtml(item.asistencia)}
+                        </span>
+                    </div>
+                    ${item.mensaje ? `<p class="text-xs text-sky-100/90 italic pl-9">“${escapeHtml(item.mensaje)}”</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        renderWall();
+
+        /* -------------------------------------------------------------------
+           5. COMPARTIR INVITACIÓN Y GESTIÓN DEL FORMULARIO A GMAIL
+           ------------------------------------------------------------------- */
+        function shareWhatsApp() {
+            const text = encodeURIComponent(
+                `¡Hola! Te invito al evento juvenil *"Joven, a ti te digo levántate !!"* de MMM Santander este *18 y 19 de Diciembre*.\n\n` +
+                `📍 Ubicación en Google Maps: https://maps.app.goo.gl/qdC27q3PJhpsT6WJA\n\n` +
+                `¡Acompáñanos, será de gran bendición!`
+            );
+            window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyInviteLink() {
+            const inviteText = `Evento Juvenil "Joven, a ti te digo levántate !!" - 18 y 19 de Diciembre | MMM Santander. Ubicación: https://maps.app.goo.gl/qdC27q3PJhpsT6WJA`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = inviteText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const btnText = document.getElementById('copy-btn-text');
+            if (btnText) {
+                btnText.textContent = '¡Copiado!';
+                setTimeout(() => { btnText.textContent = 'Copiar invitación'; }, 2500);
+            }
+        }
+
+        function getFormDataSummary() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const edad = document.getElementById('edad').value.trim();
+            const iglesia = document.getElementById('iglesia').value.trim();
+            const email = document.getElementById('email_asistente').value.trim();
+            const asistenciaEl = document.querySelector('input[name="Confirmacion_Asistencia"]:checked');
+            const asistencia = asistenciaEl ? asistenciaEl.value : 'Sí, asistiré';
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            return { nombre, edad, iglesia, email, asistencia, mensaje };
+        }
+
+        // Respaldo mediante cliente de correo / Gmail (mailto) para escribir directamente al organizador
+        function sendViaMailto() {
+            const data = getFormDataSummary();
+            const subject = encodeURIComponent(
+                data.nombre 
+                    ? `Confirmación e Interacción - ${data.nombre} (Joven, a ti te digo levántate !!)`
+                    : `Consulta / Confirmación - Evento Joven, a ti te digo levántate !!`
+            );
+            const body = encodeURIComponent(
+                `¡Hola Sociedad de Jóvenes MMM Santander!\n\n` +
+                `Me comunico desde la página del evento "Joven, a ti te digo levántate !!" (18 - 19 de Diciembre):\n\n` +
+                `• Nombre: ${data.nombre || '(Escribe tu nombre)'}\n` +
+                `• Edad: ${data.edad ? data.edad + ' años' : '(Tu edad)'}\n` +
+                `• Iglesia: ${data.iglesia || '(Tu iglesia o invitado)'}\n` +
+                `• Mi correo: ${data.email || '(Tu correo)'}\n` +
+                `• Asistencia: ${data.asistencia}\n` +
+                `• Mensaje / Pregunta: ${data.mensaje || '¡Nos vemos allá!'}\n\n` +
+                `Dios les bendiga.`
+            );
+
+            window.location.href = `mailto:${ORGANIZER_GMAIL}?subject=${subject}&body=${body}`;
+        }
+
+        // Intercepta el envío para publicar en el muro en vivo y enviar vía AJAX a FormSubmit (Gmail)
+        document.getElementById('attendance-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const actionUrl = form.getAttribute('action');
+            const data = getFormDataSummary();
+
+            // Agrega inmediatamente al muro interactivo de la página
+            saveWallEntry({
+                nombre: data.nombre,
+                edad: data.edad,
+                iglesia: data.iglesia,
+                asistencia: data.asistencia,
+                mensaje: data.mensaje || '¡Confirmado para este 18 y 19 de diciembre!'
+            });
+
+            const feedback = document.getElementById('form-feedback');
+            const detail = document.getElementById('feedback-detail');
+
+            // Si el organizador aún no cambió TU_CORREO@gmail.com, mostramos confirmación y aviso amigable
+            if (actionUrl.includes('TU_CORREO@gmail.com')) {
+                feedback.classList.remove('hidden', 'bg-amber-500/20', 'border-amber-400/40');
+                feedback.classList.add('bg-emerald-500/20', 'border-emerald-400/40');
+                detail.innerHTML = `Gracias <strong>${escapeHtml(data.nombre)}</strong> (${escapeHtml(data.edad)} años - ${escapeHtml(data.iglesia)}). Tu mensaje ya aparece en el muro comunitario.<br><span class="text-amber-200 text-xs mt-1 block">(Organizador: reemplaza TU_CORREO@gmail.com en el HTML para recibirlo en tu bandeja de Gmail y responderle a ${escapeHtml(data.email)}).</span>`;
+                form.reset();
+                return;
+            }
+
+            // Si ya configuró su Gmail real, enviamos vía Fetch a FormSubmit
+            const submitBtn = document.getElementById('submit-btn');
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Enviando a Gmail...</span>';
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(actionUrl, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                feedback.classList.remove('hidden');
+                if (response.ok) {
+                    detail.innerHTML = `¡Enviado con éxito! Hemos recibido tu confirmación y tu correo (<strong>${escapeHtml(data.email)}</strong>) para responderte pronto. ¡Te esperamos, <strong>${escapeHtml(data.nombre)}</strong>!`;
+                    form.reset();
+                } else {
+                    detail.innerHTML = `Tu registro ya está en el muro comunitario, <strong>${escapeHtml(data.nombre)}</strong>. Si es la primera vez que se usa el formulario, el organizador debe activar FormSubmit en su Gmail.`;
+                }
+            } catch (err) {
+                sendViaMailto();
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
+        });
+    </script>
+</body>
+</html>
