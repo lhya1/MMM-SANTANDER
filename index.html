@@ -122,31 +122,9 @@
         .float-slow {
             animation: gentleFloat 6s ease-in-out infinite;
         }
-
-        /* Ecualizador minimalista */
-        @keyframes eqBar {
-            0%, 100% { height: 4px; }
-            50% { height: 13px; }
-        }
-        .eq-1 { animation: eqBar 0.9s ease-in-out infinite; }
-        .eq-2 { animation: eqBar 0.65s ease-in-out infinite 0.2s; }
-        .eq-3 { animation: eqBar 0.8s ease-in-out infinite 0.4s; }
     </style>
 </head>
 <body class="antialiased selection:bg-morning selection:text-white">
-
-    <!-- Indicador discreto de música ambiental estilo editorial -->
-    <div id="audioStatusPill" class="fixed bottom-4 right-4 z-50 flex items-center gap-2.5 bg-cloudpuff/95 backdrop-blur-md border border-dewy shadow-lg px-4 py-2 rounded-full text-xs font-serif font-semibold text-deepsea transition-all duration-500">
-        <div class="flex items-end gap-0.5 h-3.5 w-3.5 justify-center">
-            <span class="w-0.5 bg-morning rounded-full eq-1"></span>
-            <span class="w-0.5 bg-waxgold rounded-full eq-2"></span>
-            <span class="w-0.5 bg-morning rounded-full eq-3"></span>
-        </div>
-        <span id="audioStatusText">Melodía ambiental</span>
-        <button id="muteToggleBtn" title="Silenciar / Activar volumen" class="ml-1 text-deepsea hover:text-morning focus:outline-none p-1">
-            <i id="muteIcon" class="fa-solid fa-volume-high"></i>
-        </button>
-    </div>
 
     <!-- Contenedor Central Estilo Invitación Editorial (Inspirado en la composición vertical de la referencia) -->
     <main class="max-w-5xl mx-auto my-0 sm:my-8 bg-cloudpuff shadow-2xl overflow-hidden sm:rounded-[2rem] border border-white">
@@ -166,6 +144,7 @@
             <nav class="hidden md:flex items-center gap-8 font-serif text-lg text-deepsea/80">
                 <a href="#invitacion" class="hover:text-morning transition-colors">Invitación</a>
                 <a href="#detalles" class="hover:text-morning transition-colors">Programa y Lugar</a>
+                <a href="#mapa" class="hover:text-morning transition-colors">Cómo Llegar</a>
                 <a href="#rsvp" class="hover:text-morning transition-colors">Confirmar (RSVP)</a>
             </nav>
 
@@ -303,7 +282,7 @@
                     <div class="relative z-10 polaroid-frame -rotate-3">
                         <div class="aspect-[4/5] overflow-hidden bg-dewy/30">
                             <img 
-                                src="invitación.png" 
+                                src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=85" 
                                 onerror="this.src='https://placehold.co/600x750/A8C6E7/26466D?text=Juventud+MMM+Santander'"
                                 alt="Jóvenes reunidos compartiendo la Palabra" 
                                 class="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
@@ -374,9 +353,9 @@
                                 <span class="block font-sans text-[11px] uppercase tracking-widest text-morning">Adoración Juvenil</span>
                             </div>
                             <div class="py-2.5">
-                                <a href="https://maps.google.com/?q=Santander,Spain" target="_blank" rel="noopener noreferrer" class="hover:text-morning transition-colors font-semibold flex items-center justify-center gap-1.5">
+                                <a href="#mapa" class="hover:text-morning transition-colors font-semibold flex items-center justify-center gap-1.5">
                                     <span>Santander, España</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                    <i class="fa-solid fa-location-dot text-xs"></i>
                                 </a>
                                 <span class="block font-sans text-[11px] uppercase tracking-widest text-morning">Ubicación Sede</span>
                             </div>
@@ -396,213 +375,3 @@
                             <div class="bg-dewy/25 p-3 border border-dewy/50 text-center">
                                 <p class="font-serif italic text-sm text-deepsea mb-2">Nuestra Visión</p>
                                 <div class="aspect-[4/3] overflow-hidden mb-2">
-                                    <img 
-                                        src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=700&q=80" 
-                                        onerror="this.src='https://placehold.co/600x450/7FA8D6/ffffff?text=Santander'"
-                                        alt="Ciudad de Santander" 
-                                        class="w-full h-full object-cover grayscale contrast-110"
-                                    >
-                                </div>
-                                <p class="font-serif italic text-xs text-deepsea/80 leading-snug">
-                                    «Joven, a ti te digo: levántate» — Lucas 7:14
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SECCIÓN 4: CUENTA REGRESIVA Y CONFIRMACIÓN DE ASISTENCIA (RSVP)
-             (Inspirada en el pie "Forever starts in..." en tono Buttercup Sky #FFF2B2)
-        ====================================================================== -->
-        <section id="rsvp" class="bg-buttercup px-6 sm:px-12 py-16 sm:py-20 text-center border-t border-sunwashed">
-            <div class="max-w-2xl mx-auto">
-                
-                <!-- Cuenta Regresiva Estilo Referencia -->
-                <p class="font-serif italic text-2xl sm:text-3xl text-deepsea mb-4">
-                    El encuentro comienza en...
-                </p>
-
-                <div class="inline-flex items-center justify-center gap-3 sm:gap-6 bg-cloudpuff/80 border border-white px-6 sm:px-10 py-5 rounded-2xl shadow-sm mb-12">
-                    <div>
-                        <span id="cd-days" class="block font-serif text-4xl sm:text-5xl font-bold text-deepsea leading-none">07</span>
-                        <span class="block font-sans text-[10px] uppercase tracking-[0.2em] text-deepsea/75 mt-1.5 font-semibold">Días</span>
-                    </div>
-                    <span class="font-serif text-3xl text-morning pb-4">:</span>
-                    <div>
-                        <span id="cd-hours" class="block font-serif text-4xl sm:text-5xl font-bold text-deepsea leading-none">00</span>
-                        <span class="block font-sans text-[10px] uppercase tracking-[0.2em] text-deepsea/75 mt-1.5 font-semibold">Horas</span>
-                    </div>
-                    <span class="font-serif text-3xl text-morning pb-4">:</span>
-                    <div>
-                        <span id="cd-mins" class="block font-serif text-4xl sm:text-5xl font-bold text-deepsea leading-none">00</span>
-                        <span class="block font-sans text-[10px] uppercase tracking-[0.2em] text-deepsea/75 mt-1.5 font-semibold">Minutos</span>
-                    </div>
-                    <span class="font-serif text-3xl text-morning pb-4">:</span>
-                    <div>
-                        <span id="cd-secs" class="block font-serif text-4xl sm:text-5xl font-bold text-deepsea leading-none">00</span>
-                        <span class="block font-sans text-[10px] uppercase tracking-[0.2em] text-deepsea/75 mt-1.5 font-semibold">Segundos</span>
-                    </div>
-                </div>
-
-                <!-- Tarjeta de Confirmación (RSVP) limpia en tono Cloud Puff -->
-                <div class="bg-cloudpuff rounded-3xl p-7 sm:p-10 shadow-xl border border-white text-left max-w-lg mx-auto">
-                    <div class="text-center mb-6">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-dewy/35 text-deepsea font-sans text-[10px] uppercase tracking-[0.2em] font-semibold mb-2">
-                            RSVP · Asistencia Gratuita
-                        </span>
-                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-deepsea">
-                            Confirma tu lugar
-                        </h3>
-                        <p class="text-xs sm:text-sm text-deepsea/75 mt-1">
-                            Déjanos tus datos para recibirte con alegría este 18 y 19 de diciembre.
-                        </p>
-                    </div>
-
-                    <form id="rsvpForm" class="space-y-4">
-                        <div>
-                            <label for="nombre" class="block font-sans text-xs font-semibold uppercase tracking-wider text-deepsea mb-1.5">
-                                Nombre y Apellido
-                            </label>
-                            <input type="text" id="nombre" required placeholder="Ej. Mateo Gómez" class="w-full px-4 py-3 rounded-xl bg-white border border-dewy/70 text-deepsea text-sm focus:outline-none focus:border-morning">
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="dias" class="block font-sans text-xs font-semibold uppercase tracking-wider text-deepsea mb-1.5">
-                                    Días de asistencia
-                                </label>
-                                <select id="dias" class="w-full px-4 py-3 rounded-xl bg-white border border-dewy/70 text-deepsea text-sm focus:outline-none focus:border-morning">
-                                    <option value="Ambos días (18 y 19 Dic)">Ambos días (18 y 19 Dic)</option>
-                                    <option value="Viernes 18 de Diciembre">Viernes 18 de Diciembre</option>
-                                    <option value="Sábado 19 de Diciembre">Sábado 19 de Diciembre</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="invitados" class="block font-sans text-xs font-semibold uppercase tracking-wider text-deepsea mb-1.5">
-                                    ¿Vienes con amigos?
-                                </label>
-                                <select id="invitados" class="w-full px-4 py-3 rounded-xl bg-white border border-dewy/70 text-deepsea text-sm focus:outline-none focus:border-morning">
-                                    <option value="Solo yo">Solo yo</option>
-                                    <option value="+1 invitado">+1 invitado</option>
-                                    <option value="+2 o más invitados">+2 o más invitados</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="w-full py-3.5 rounded-full bg-deepsea hover:bg-morning text-cloudpuff font-serif text-xl tracking-wide transition-colors shadow-md mt-2">
-                            Confirmar Asistencia
-                        </button>
-                    </form>
-
-                    <!-- Mensaje de confirmación tras enviar -->
-                    <div id="rsvpSuccess" class="hidden text-center py-6 space-y-2">
-                        <div class="w-12 h-12 rounded-full bg-sunwashed text-deepsea flex items-center justify-center mx-auto text-xl">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-                        <h4 class="font-serif text-2xl font-bold text-deepsea">¡Te esperamos en Santander!</h4>
-                        <p id="rsvpSummary" class="text-sm text-deepsea/80"></p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PIE DE PÁGINA EDITORIAL -->
-        <footer class="bg-morning text-white px-6 sm:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div>
-                <p class="font-serif text-xl font-semibold">Sociedad de Jóvenes · MMM Santander</p>
-                <p class="text-xs text-white/85 mt-0.5">«Joven, a ti te digo: levántate» · 18 y 19 de Diciembre</p>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="https://www.facebook.com/mmmsantander" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-semibold transition-colors">
-                    <i class="fa-brands fa-facebook-f"></i>
-                    <span>facebook.com/mmmsantander</span>
-                </a>
-            </div>
-        </footer>
-
-    </main>
-
-    <!-- Scripts: Cuenta regresiva al 18 de diciembre, Formulario RSVP y Música ambiental suave -->
-    <script>
-        // 1. Cuenta regresiva hacia el 18 de diciembre de 2026 a las 18:00
-        function updateCountdown() {
-            const now = new Date();
-            let targetYear = now.getFullYear();
-            let targetDate = new Date(targetYear, 11, 18, 18, 0, 0); // Mes 11 = Diciembre
-            if (now > targetDate) {
-                targetDate = new Date(targetYear + 1, 11, 18, 18, 0, 0);
-            }
-
-            const diff = targetDate - now;
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const mins = Math.floor((diff / 1000 / 60) % 60);
-            const secs = Math.floor((diff / 1000) % 60);
-
-            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-        }
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-
-        // 2. Formulario RSVP interactivo
-        const rsvpForm = document.getElementById('rsvpForm');
-        const rsvpSuccess = document.getElementById('rsvpSuccess');
-        const rsvpSummary = document.getElementById('rsvpSummary');
-
-        rsvpForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const nombre = document.getElementById('nombre').value.trim();
-            const dias = document.getElementById('dias').value;
-            const invitados = document.getElementById('invitados').value;
-
-            rsvpForm.classList.add('hidden');
-            rsvpSummary.textContent = `Registro confirmado para ${nombre} (${dias} · ${invitados}).`;
-            rsvpSuccess.classList.remove('hidden');
-        });
-
-        // 3. Sintetizador ambiental suave (acordes cálidos en Web Audio API sin archivos externos)
-        let audioCtx = null;
-        let isMuted = false;
-        let masterGain = null;
-
-        function initAmbientPad() {
-            if (audioCtx) return;
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioContext();
-            masterGain = audioCtx.createGain();
-            masterGain.gain.value = 0.04;
-            masterGain.connect(audioCtx.destination);
-
-            const freqs = [261.63, 329.63, 392.00, 493.88]; // Acorde Cmaj7 cálido
-            freqs.forEach((f) => {
-                const osc = audioCtx.createOscillator();
-                osc.type = 'sine';
-                osc.frequency.value = f;
-                osc.connect(masterGain);
-                osc.start();
-            });
-        }
-
-        document.body.addEventListener('click', () => {
-            if (!audioCtx) initAmbientPad();
-            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        }, { once: true });
-
-        document.getElementById('muteToggleBtn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (!audioCtx) initAmbientPad();
-            isMuted = !isMuted;
-            if (masterGain) masterGain.gain.value = isMuted ? 0 : 0.04;
-            document.getElementById('muteIcon').className = isMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
-            document.getElementById('audioStatusText').textContent = isMuted ? 'Audio silenciado' : 'Melodía ambiental';
-        });
-    </script>
-</body>
-</html>
