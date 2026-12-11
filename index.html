@@ -173,7 +173,7 @@
                 <circle cx="960" cy="420" r="130" stroke="#FFF7D6" stroke-width="1.5" stroke-opacity="0.7"/>
             </svg>
 
-            <!-- Encabezado superior: "ESTAS INVITADO" -->
+            <!-- Encabezado superior: "Reserva la Fecha" -->
             <div class="relative z-10 mb-8">
                 <p class="font-sans text-[11px] uppercase tracking-[0.28em] text-white/95 font-semibold mb-2">
                     Confraternidad Juvenil · Santander
@@ -282,14 +282,14 @@
                     <div class="relative z-10 polaroid-frame -rotate-3">
                         <div class="aspect-[4/5] overflow-hidden bg-dewy/30">
                             <img 
-                                src="invitación.png" 
+                                src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=85" 
                                 onerror="this.src='https://placehold.co/600x750/A8C6E7/26466D?text=Juventud+MMM+Santander'"
                                 alt="Jóvenes reunidos compartiendo la Palabra" 
                                 class="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
                             >
                         </div>
                         <p class="font-script text-deepsea text-lg mt-3">
-                           
+                            ¡Levántate y resplandece!
                         </p>
                     </div>
                 </div>
@@ -306,7 +306,7 @@
                         Iglesia MMM Santander
                     </p>
                     <p class="font-sans text-[11px] uppercase tracking-[0.24em] text-deepsea/75 font-semibold pt-3">
-                         TE ESPERAMOS CON LOS BRAZOS ABIERTOS
+                        ENTRADA LIBRE · TE ESPERAMOS CON LOS BRAZOS ABIERTOS
                     </p>
                 </div>
             </div>
@@ -472,7 +472,7 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta de Confirmación (RSVP) limpia en tono Cloud Puff -->
+                <!-- Tarjeta de Confirmación (RSVP) limpia en tono Cloud Puff conectada a liznina134@gmail.com -->
                 <div class="bg-cloudpuff rounded-3xl p-7 sm:p-10 shadow-xl border border-white text-left max-w-lg mx-auto">
                     <div class="text-center mb-6">
                         <span class="inline-block px-3.5 py-1 rounded-full bg-dewy/35 text-deepsea font-sans text-[10px] uppercase tracking-[0.2em] font-semibold mb-2">
@@ -486,12 +486,16 @@
                         </p>
                     </div>
 
-                    <form id="rsvpForm" class="space-y-4">
+                    <form id="rsvpForm" action="https://formsubmit.co/ajax/liznina134@gmail.com" method="POST" class="space-y-4">
+                        <input type="hidden" name="_subject" value="Nueva Confirmación RSVP - Encuentro Juvenil MMM Santander">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+
                         <div>
                             <label for="nombre" class="block font-sans text-xs font-semibold uppercase tracking-wider text-deepsea mb-1.5">
                                 Nombre y Apellido
                             </label>
-                            <input type="text" id="nombre" required placeholder="Ej. Mateo Gómez" class="w-full px-4 py-3 rounded-xl bg-white border border-dewy/70 text-deepsea text-sm focus:outline-none focus:border-morning">
+                            <input type="text" id="nombre" name="Nombre" required placeholder="Ej. Mateo Gómez" class="w-full px-4 py-3 rounded-xl bg-white border border-dewy/70 text-deepsea text-sm focus:outline-none focus:border-morning">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -499,7 +503,7 @@
                                 <label for="dias" class="block font-sans text-xs font-semibold uppercase tracking-wider text-deepsea mb-1.5">
                                     Días de asistencia
                                 </label>
-                                <select id="dias" class="w-full px-4 py-3 rounded-xl bg-white border border-dewy/70 text-deepsea text-sm focus:outline-none focus:border-morning">
+                                <select id="dias" name="Dias_de_Asistencia" class="w-full px-4 py-3 rounded-xl bg-white border border-dewy/70 text-deepsea text-sm focus:outline-none focus:border-morning">
                                     <option value="Ambos días (18 y 19 Dic)">Ambos días (18 y 19 Dic)</option>
                                     <option value="Viernes 18 de Diciembre">Viernes 18 de Diciembre</option>
                                     <option value="Sábado 19 de Diciembre">Sábado 19 de Diciembre</option>
@@ -509,7 +513,7 @@
                                 <label for="invitados" class="block font-sans text-xs font-semibold uppercase tracking-wider text-deepsea mb-1.5">
                                     ¿Vienes con amigos?
                                 </label>
-                                <select id="invitados" class="w-full px-4 py-3 rounded-xl bg-white border border-dewy/70 text-deepsea text-sm focus:outline-none focus:border-morning">
+                                <select id="invitados" name="Acompanantes" class="w-full px-4 py-3 rounded-xl bg-white border border-dewy/70 text-deepsea text-sm focus:outline-none focus:border-morning">
                                     <option value="Solo yo">Solo yo</option>
                                     <option value="+1 invitado">+1 invitado</option>
                                     <option value="+2 o más invitados">+2 o más invitados</option>
@@ -517,7 +521,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 rounded-full bg-deepsea hover:bg-morning text-cloudpuff font-serif text-xl tracking-wide transition-colors shadow-md mt-2">
+                        <button type="submit" id="rsvpSubmitBtn" class="w-full py-3.5 rounded-full bg-deepsea hover:bg-morning text-cloudpuff font-serif text-xl tracking-wide transition-colors shadow-md mt-2">
                             Confirmar Asistencia
                         </button>
                     </form>
@@ -554,7 +558,7 @@
 
     </main>
 
-    <!-- Scripts: Cuenta regresiva al 18 de diciembre y Formulario RSVP -->
+    <!-- Scripts: Cuenta regresiva al 18 de diciembre y envío de RSVP a liznina134@gmail.com -->
     <script>
         // 1. Cuenta regresiva hacia el 18 de diciembre de 2026 a las 18:00
         function updateCountdown() {
@@ -579,16 +583,40 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // 2. Formulario RSVP interactivo
+        // 2. Envío del formulario RSVP a liznina134@gmail.com
         const rsvpForm = document.getElementById('rsvpForm');
+        const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
         const rsvpSuccess = document.getElementById('rsvpSuccess');
         const rsvpSummary = document.getElementById('rsvpSummary');
 
-        rsvpForm.addEventListener('submit', function(e) {
+        rsvpForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             const nombre = document.getElementById('nombre').value.trim();
             const dias = document.getElementById('dias').value;
             const invitados = document.getElementById('invitados').value;
+
+            rsvpSubmitBtn.disabled = true;
+            rsvpSubmitBtn.textContent = 'Enviando confirmación...';
+
+            try {
+                await fetch('https://formsubmit.co/ajax/liznina134@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: 'Nueva Confirmación RSVP - Encuentro Juvenil MMM Santander',
+                        _template: 'table',
+                        _captcha: 'false',
+                        Nombre: nombre,
+                        'Días de asistencia': dias,
+                        'Acompañantes': invitados
+                    })
+                });
+            } catch (error) {
+                console.error('Error al enviar:', error);
+            }
 
             rsvpForm.classList.add('hidden');
             rsvpSummary.textContent = `Registro confirmado para ${nombre} (${dias} · ${invitados}).`;
