@@ -44,13 +44,30 @@
             overflow-x: hidden;
         }
 
-        /* Textura de agua cristalina con destellos de luz (inspirado en el Hero superior de la referencia) */
+        /* Textura de agua cristalina con destellos de luz y animación lenta */
+        @keyframes slowWaterBg {
+            0% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 50%; }
+            50% { background-position: 100% 100%, 0% 80%, 20% 20%, 100% 50%; }
+            100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 50%; }
+        }
+
+        @keyframes slowWaveDrift {
+            0%, 100% { transform: translateX(0px) translateY(0px) scale(1); }
+            50% { transform: translateX(-18px) translateY(-10px) scale(1.04); }
+        }
+
         .water-shimmer-bg {
             background: 
                 radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
                 radial-gradient(circle at 80% 30%, rgba(255, 247, 214, 0.55) 0%, transparent 50%),
                 radial-gradient(circle at 50% 75%, rgba(255, 255, 255, 0.45) 0%, transparent 55%),
                 linear-gradient(180deg, #7FA8D6 0%, #A8C6E7 65%, #CBE0F5 100%);
+            background-size: 160% 160%;
+            animation: slowWaterBg 24s ease-in-out infinite;
+        }
+
+        .water-waves-slow {
+            animation: slowWaveDrift 18s ease-in-out infinite;
         }
 
         /* Rayas verticales amarillas y crema (inspirado en la sección "Details" de la referencia) */
@@ -164,8 +181,8 @@
         ====================================================================== -->
         <section class="relative pt-12 pb-20 px-6 sm:px-12 water-shimmer-bg text-center overflow-hidden">
             
-            <!-- Ondas de luz / reflejos de agua SVG sutiles -->
-            <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ondas de luz / reflejos de agua SVG sutiles con movimiento lento -->
+            <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none water-waves-slow" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M-100 120C180 40 360 220 650 130C940 40 1080 190 1300 110" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
                 <path d="M-80 280C220 190 420 360 720 260C1020 160 1120 310 1320 240" stroke="#FFF7D6" stroke-width="2" stroke-linecap="round"/>
                 <path d="M-50 490C240 410 490 560 780 460C1070 360 1160 510 1340 450" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
@@ -173,13 +190,13 @@
                 <circle cx="960" cy="420" r="130" stroke="#FFF7D6" stroke-width="1.5" stroke-opacity="0.7"/>
             </svg>
 
-            <!-- Encabezado superior: "Reserva la Fecha" -->
+            <!-- Encabezado superior: "Reservar la fecha " -->
             <div class="relative z-10 mb-8">
                 <p class="font-sans text-[11px] uppercase tracking-[0.28em] text-white/95 font-semibold mb-2">
                     Confraternidad Juvenil · Santander
                 </p>
                 <h2 class="font-serif text-4xl sm:text-5xl text-white font-medium tracking-wide drop-shadow-sm">
-                    Reserva la Fecha
+                    ESTAS INVITADO ...
                 </h2>
             </div>
 
@@ -289,7 +306,7 @@
                             >
                         </div>
                         <p class="font-script text-deepsea text-lg mt-3">
-                         
+                            ¡Levántate y resplandece!
                         </p>
                     </div>
                 </div>
